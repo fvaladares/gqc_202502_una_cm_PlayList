@@ -3,12 +3,13 @@ package br.una.cm.playlist.cli;
 import br.una.cm.playlist.entities.Musica;
 import br.una.cm.playlist.entities.PlayList;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
 
     public static void main(String[] args) {
-        int option = 0;
+        int option = 99;
         Scanner input = new Scanner(System.in);
         PlayList playList = new PlayList();
         String titulo;
@@ -28,6 +29,7 @@ public class Main {
             System.out.print("Digite a opção escolhida:>>\t");
 
             try {
+
                 option = input.nextInt();
                 // Skip the newline character
                 input.skip("\\R"); // \\R matches any Unicode newline sequence
@@ -82,10 +84,10 @@ public class Main {
 
 
                 }
-            } catch (NumberFormatException e) {
+            } catch (InputMismatchException e) {
                 System.out.println("O valor informado é inválido, você deve fornecer valores numéricos.");
                 System.out.println("Tente novamente");
-                option = 99;
+                option = 0;
             }
 
 
